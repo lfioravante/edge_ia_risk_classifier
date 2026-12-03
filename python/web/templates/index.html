@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classificador Dual-Brain de Risco de Dengue</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <h1>Monitoramento Visual de Risco de Dengue</h1>
+    <div class="subtitle">
+      Arduino UNO Q &bull; Camera 640x480 (480p) &bull; Qwen3.5-0.8B Q4_K_M &bull; Matriz 8x13
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Camera ao Vivo (480p)</h2>
+        <div class="cam-wrap">
+          <img id="livePreview" src="/snapshot" alt="Aguardando camera 480p..." />
+        </div>
+        <div class="inputs">
+          <input id="tempInput" type="number" step="0.1" placeholder="Temp. opcional (°C)" />
+          <input id="humInput" type="number" step="0.1" placeholder="Umidade opcional (%)" />
+        </div>
+        <div class="controls">
+          <button id="btnAnalyze" type="button">Analisar Camera Agora</button>
+          <button id="btnContinuous" type="button" class="toggle-off">
+            Classificacao Continua: DESATIVADA
+          </button>
+          <label class="file-btn">
+            Testar Imagem do PC
+            <input type="file" id="fileInput" accept="image/*" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Veredito Epidemiologico</h2>
+        <div id="riskBadge" class="badge other">AGUARDANDO</div>
+        <div id="reasonBox" class="reason">Aguardando primeira classificacao...</div>
+        <ul class="meta">
+          <li><span class="label">Classificacao continua</span><strong id="contVal">DESATIVADA</strong></li>
+          <li><span class="label">Criadouro detectado</span><strong id="detectedVal">--</strong></li>
+          <li><span class="label">Icone Matriz 8x13</span><strong id="matrixVal">--</strong></li>
+          <li><span class="label">Latencia SLM</span><strong id="latencyVal">--</strong></li>
+          <li><span class="label">Origem</span><strong id="sourceVal">--</strong></li>
+          <li><span class="label">Ultima atualizacao</span><strong id="timeVal">--</strong></li>
+        </ul>
+        <div id="statusMsg" class="foot">Atualizacao fluida em 480p ativa.</div>
+      </div>
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

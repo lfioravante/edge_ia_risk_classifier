@@ -1,0 +1,6 @@
+name: Dengue Vision Classifier
+description: Dual-brain multimodal classifier for Aedes aegypti breeding risk with LED Matrix output
+icon: "🦟"
+ports:
+  - 7000
+bricks: []
